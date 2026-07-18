@@ -18,8 +18,10 @@ class AuthController extends Controller
         $request->validate(['username' => 'required|string']);
         $username = $request->input('username');
 
-        $user = User::where('username', $username)
-            ->orWhere('email', $username)
+        $user = User::where(function ($q) use ($username) {
+                $q->where('username', $username)
+                  ->orWhere('email', $username);
+            })
             ->where('is_superadmin', false)
             ->where('is_active', true)
             ->with('tenant')

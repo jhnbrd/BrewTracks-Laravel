@@ -2,7 +2,13 @@ import type { Config } from "tailwindcss";
 
 const config: Config = {
 	darkMode: "class",
-	content: ["./index.html", "./src/**/*.{js,jsx,ts,tsx}"],
+	content: [
+		"./resources/**/*.blade.php",
+		"./resources/**/*.js",
+		"./resources/**/*.jsx",
+		"./resources/**/*.ts",
+		"./resources/**/*.tsx",
+	],
 	theme: {
 		extend: {
 			colors: {

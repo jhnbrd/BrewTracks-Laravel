@@ -1,9 +1,16 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import laravel from 'laravel-vite-plugin'
 import path from 'path'
 
 export default defineConfig({
-    plugins: [react()],
+    plugins: [
+        laravel({
+            input: ['resources/css/app.css', 'resources/js/app.js', 'resources/js/main.jsx'],
+            refresh: true,
+        }),
+        react(),
+    ],
     resolve: {
         alias: {
             '@': path.resolve(process.cwd(), './resources/js'),
@@ -23,14 +30,8 @@ export default defineConfig({
         ],
     },
     build: {
-        outDir: path.resolve(process.cwd(), 'public/build'),
-        emptyOutDir: true,
         rollupOptions: {
-            input: path.resolve(process.cwd(), 'resources/js/main.jsx'),
             output: {
-                assetFileNames: 'assets/[name]-[hash][extname]',
-                chunkFileNames: 'assets/[name]-[hash].js',
-                entryFileNames: 'assets/[name]-[hash].js',
                 manualChunks(id) {
                     if (id.includes('node_modules/react-dom') || id.includes('node_modules/react/')) {
                         return 'react-vendor'
@@ -46,13 +47,6 @@ export default defineConfig({
             usePolling: true,
             interval: 1000,
             ignored: ['**/node_modules/**', '**/.git/**']
-        },
-        proxy: {
-            '/api': {
-                target: 'http://127.0.0.1:8000',
-                changeOrigin: true,
-                secure: false,
-            },
         },
     },
 })
